@@ -1987,7 +1987,7 @@ jobs:
         # pre-commit hook consume the same policy boundary. Accepted-risk
         # waivers are documented in docs/adr/exceptions.yaml with owner,
         # reason, expires_on, and affected paths.
-        uses: bridgecrewio/checkov-action@02a4c5d6a02367e5ea493c34c26b094302fd3f61 # v12
+        uses: bridgecrewio/checkov-action@fbad74212186c2f7e34d7c9ca11520926da12d14 # v12
         with:
           directory: platform/terraform/
           config_file: platform/terraform/.checkov.yaml
@@ -2018,7 +2018,7 @@ jobs:
             ${{ runner.os }}-checkov-k8s-
 
       - name: Checkov k8s Security
-        uses: bridgecrewio/checkov-action@02a4c5d6a02367e5ea493c34c26b094302fd3f61 # v12
+        uses: bridgecrewio/checkov-action@fbad74212186c2f7e34d7c9ca11520926da12d14 # v12
         with:
           directory: platform/k8s/
           framework: kubernetes
@@ -2156,7 +2156,7 @@ jobs:
           echo "log_opts=$RANGE" >> "$GITHUB_OUTPUT"
 
       - name: Run gitleaks on new commits
-        uses: DariuszPorowski/github-action-gitleaks@a027585cb1f2780aa441f20f4d0aabf8b1a0d90e # v2.1.0
+        uses: DariuszPorowski/github-action-gitleaks@5d293909a121be237039c26b6f38bdd4d2bc2bf9 # v2.2.0
         with:
           config: .gitleaks.toml
           fail: true
@@ -2257,7 +2257,7 @@ jobs:
         if: >-
           ${{ (needs.paths.outputs.run_all == 'true' || needs.paths.outputs.shifter_platform == 'true')
           && needs.shifter-platform-tests.result == 'success' }}
-        uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: coverage-shifter-platform
           path: shifter/shifter_platform
@@ -2265,7 +2265,7 @@ jobs:
         if: >-
           ${{ (needs.paths.outputs.run_all == 'true' || needs.paths.outputs.shifter_platform == 'true')
           && needs.shifter-platform-js-tests.result == 'success' }}
-        uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: coverage-shifter-platform-js
           path: shifter/shifter_platform/coverage
@@ -2273,7 +2273,7 @@ jobs:
         if: >-
           ${{ (needs.paths.outputs.run_all == 'true' || needs.paths.outputs.provisioner == 'true')
           && needs.shifter-engine-tests.result == 'success' }}
-        uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: coverage-provisioner
           path: shifter/engine/provisioner
@@ -2281,7 +2281,7 @@ jobs:
         if: >-
           ${{ (needs.paths.outputs.run_all == 'true' || needs.paths.outputs.bootstrap == 'true')
           && needs.bootstrap-tests.result == 'success' }}
-        uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: coverage-bootstrap
           path: scripts/bootstrap
@@ -2289,7 +2289,7 @@ jobs:
         if: >-
           ${{ (needs.paths.outputs.run_all == 'true' || needs.paths.outputs.check_layer_imports == 'true')
           && needs.check-layer-imports-tests.result == 'success' }}
-        uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: coverage-check-layer-imports
           path: scripts/check_layer_imports
@@ -2297,7 +2297,7 @@ jobs:
         if: >-
           ${{ (needs.paths.outputs.run_all == 'true' || needs.paths.outputs.installation == 'true')
           && needs.installation-tests.result == 'success' }}
-        uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: coverage-installation
           path: shifter/installation
@@ -2309,7 +2309,7 @@ jobs:
           java-version: '21'
 
       - name: SonarQube Cloud scan
-        uses: SonarSource/sonarqube-scan-action@713881670b6b3676cda39549040e2d88c70d582e # v8.2.0
+        uses: SonarSource/sonarqube-scan-action@70bad232163b09d998ea0707ee80c0ec80798c16 # v8.5.1
         env:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
         with:
